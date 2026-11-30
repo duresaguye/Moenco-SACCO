@@ -5,6 +5,7 @@ import { ArrowRight, Building2, MapPin, Phone } from 'lucide-react'
 import { ContactForm } from '@/components/preview-forms'
 import { PageHero } from '@/components/page-hero'
 import { useLanguage } from '@/components/language-context'
+import { BRANCHES } from '@/lib/sacco-config'
 
 const content = {
   en: {
@@ -15,7 +16,7 @@ const content = {
     detailsTitle: 'A clear place to start.',
     detailsIntro: 'Some public contact details are still being confirmed by Moenco SACCO. We’ll show verified information here as it becomes available.',
     items: [
-      ['Service area', 'Moenco SACCO currently serves eligible employees across five locations in Ethiopia.', 'area'],
+      ['Service area', `Moenco SACCO currently serves eligible employees across ${BRANCHES.length} branches in Ethiopia: ${BRANCHES.join(', ')}.`, 'area'],
       ['Office address', 'A public street address and visiting hours have not yet been confirmed for this page.', 'office'],
       ['Phone and email', 'An official public phone number and email address are still awaiting confirmation.', 'phone'],
     ],
@@ -32,7 +33,7 @@ const content = {
     detailsTitle: 'ለመጀመር ግልጽ መንገድ።',
     detailsIntro: 'አንዳንድ ይፋዊ የመገኛ መረጃዎች በሞኤንኮ ሳኮ እየተረጋገጡ ናቸው። የተረጋገጠ መረጃ ሲገኝ እዚህ እናሳያለን።',
     items: [
-      ['የአገልግሎት ቦታ', 'ሞኤንኮ ሳኮ በኢትዮጵያ በሚገኙ አምስት ቦታዎች ለሚገኙ ብቁ ሠራተኞች አገልግሎት ይሰጣል።', 'area'],
+      ['የአገልግሎት ቦታ', `ሞኤንኮ ሳኮ በኢትዮጵያ በሚገኙ ${BRANCHES.length} ቅርንጫፎች ለሚገኙ ብቁ ሠራተኞች አገልግሎት ይሰጣል፦ ${BRANCHES.join('፣ ')}።`, 'area'],
       ['የቢሮ አድራሻ', 'ይፋዊ የመንገድ አድራሻና የጉብኝት ሰዓት ለዚህ ገጽ ገና አልተረጋገጡም።', 'office'],
       ['ስልክና ኢሜይል', 'ይፋዊ ስልክ ቁጥርና ኢሜይል አድራሻ እየተረጋገጡ ናቸው።', 'phone'],
     ],
@@ -54,7 +55,7 @@ export function ContactPage() {
   const c = content[language]
 
   return <main lang={language}>
-    <PageHero eyebrow={c.heroEyebrow} title={c.title} description={c.intro} image="/moenco-workplace.png" alt="Moenco colleagues working together in a modern Ethiopian office" />
+    <PageHero eyebrow={c.heroEyebrow} title={c.title} description={c.intro} image="/moenco-workplace.jpg" alt="Moenco colleagues working together in a modern Ethiopian office" />
     <section className="contact-page-section section-pad">
       <div className="contact-page-heading">
         <p className="eyebrow">{c.detailsEyebrow}</p>
